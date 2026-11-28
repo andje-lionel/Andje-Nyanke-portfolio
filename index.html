@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Andje Nyanke Lionel, Software Engineering student focused on networking and cybersecurity.">
+  <meta name="theme-color" content="#080f1e">
+  <meta name="description" content="Portfolio of Andje Nyanke Lionel, Software Engineering student interested in networking, cybersecurity, AI and cloud computing.">
+  <title>Andje Nyanke Lionel | Software Engineering & Cybersecurity</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080f1e;
+      --bg-soft: #0d1729;
+      --panel: #111e33;
+      --panel-2: #14243c;
+      --line: rgba(148, 177, 219, .16);
+      --text: #edf4ff;
+      --muted: #a6b6cf;
+      --blue: #4ea1ff;
+      --cyan: #5bd6e8;
+      --accent: #7c8cff;
+      --shadow: 0 18px 50px rgba(0,0,0,.24);
+      --radius: 20px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 80% 0%, rgba(48,108,190,.14), transparent 35%), var(--bg);
+      color: var(--text); font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .site-nav { position: sticky; top: 0; z-index: 50; background: rgba(8,15,30,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
+    .nav-inner { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { text-decoration:none; font-weight:800; letter-spacing:.02em; font-size:1.05rem; }
+    .brand span { color:var(--cyan); }
+    .nav-links { display:flex; align-items:center; gap:25px; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; transition:color .2s; }
+    .nav-links a:hover { color:var(--cyan); }
+    .menu-toggle { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); border-radius:10px; padding:8px 12px; font:inherit; }
+    .hero { padding:94px 0 80px; display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:58px; min-height:590px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--cyan); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:800; }
+    .eyebrow::before { content:""; width:24px; height:1px; background:var(--cyan); }
+    h1 { margin:18px 0 16px; max-width:760px; font-size:clamp(2.8rem, 6vw, 5rem); line-height:1.04; letter-spacing:-.055em; }
+    h1 .highlight { color:var(--blue); }
+    .hero-subtitle { color:#d5e2f5; font-size:clamp(1.05rem,2vw,1.28rem); font-weight:600; margin:0 0 12px; }
+    .hero-copy { color:var(--muted); max-width:650px; margin:0; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:9px; border-radius:999px; padding:12px 19px; font-weight:750; text-decoration:none; border:1px solid transparent; transition:transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform:translateY(-3px); }
+    .button-primary { background:linear-gradient(115deg,var(--blue),#667eff); color:#07101f; box-shadow:0 10px 28px rgba(78,161,255,.2); }
+    .button-secondary { border-color:var(--line); color:var(--text); background:rgba(255,255,255,.025); }
+    .button-secondary:hover { border-color:rgba(91,214,232,.6); }
+    .hero-visual { display:flex; justify-content:center; align-items:center; }
+    .profile-portrait { display:block; width:100%; height:100%; min-height:360px; max-height:520px; object-fit:cover; object-position:center 35%; border-radius:inherit; }
+    .portrait-frame { width:min(330px,100%); aspect-ratio:1; border-radius:32px; padding:10px; background:linear-gradient(145deg,rgba(91,214,232,.9),rgba(78,161,255,.18) 48%,rgba(124,140,255,.7)); box-shadow:0 28px 80px rgba(0,0,0,.35); transform:rotate(2deg); }
+    .portrait-placeholder { height:100%; border-radius:24px; display:grid; place-items:center; text-align:center; padding:25px; background:radial-gradient(circle at 50% 35%,#1b3a61,#101d31 66%); border:1px solid rgba(255,255,255,.12); transform:rotate(-2deg); }
+    .avatar-mark { width:100px; height:100px; border-radius:50%; display:grid; place-items:center; margin:0 auto 16px; color:var(--cyan); font-size:2.2rem; font-weight:800; background:rgba(91,214,232,.1); border:1px solid rgba(91,214,232,.3); }
+    .portrait-placeholder strong { display:block; font-size:1.1rem; }
+    .portrait-placeholder span { color:var(--muted); font-size:.86rem; }
+    section.content-section { padding:76px 0; border-top:1px solid rgba(148,177,219,.09); }
+    .section-heading { margin-bottom:32px; }
+    .section-heading h2 { margin:8px 0 8px; font-size:clamp(1.9rem,4vw,2.65rem); line-height:1.15; letter-spacing:-.035em; }
+    .section-heading p { color:var(--muted); max-width:680px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; }
+    .panel { background:linear-gradient(145deg,rgba(20,36,60,.92),rgba(13,23,41,.92)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); }
+    .panel p { margin:0 0 14px; color:var(--muted); }
+    .panel p:last-child { margin-bottom:0; }
+    .facts { display:grid; gap:14px; }
+    .fact { display:flex; gap:13px; align-items:flex-start; }
+    .fact-icon { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:rgba(78,161,255,.12); color:var(--cyan); }
+    .fact strong { display:block; font-size:.92rem; }
+    .fact span { color:var(--muted); font-size:.88rem; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .skill-card { background:var(--panel); border:1px solid var(--line); border-radius:17px; padding:22px; }
+    .skill-card h3 { margin:10px 0 13px; font-size:1.05rem; }
+    .skill-icon { font-size:1.4rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { display:inline-flex; align-items:center; border:1px solid rgba(105,151,211,.2); background:rgba(78,161,255,.07); color:#c9dcf7; padding:5px 10px; border-radius:999px; font-size:.78rem; }
+    .skill-level { margin-top:14px; color:var(--muted); font-size:.82rem; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project-card { background:linear-gradient(150deg,var(--panel),#0d182a); border:1px solid var(--line); border-radius:18px; padding:24px; transition:transform .22s,border-color .22s; }
+    .project-card:hover { transform:translateY(-5px); border-color:rgba(91,214,232,.45); }
+    .project-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .project-symbol { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; color:var(--cyan); background:rgba(91,214,232,.1); font-size:1.25rem; }
+    .status { color:var(--cyan); font-size:.72rem; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+    .project-card h3 { margin:18px 0 8px; font-size:1.15rem; }
+    .project-card p { color:var(--muted); margin:0 0 16px; font-size:.93rem; }
+    .project-card ul { padding-left:19px; color:var(--muted); font-size:.9rem; margin:0 0 17px; }
+    .project-card li { margin:4px 0; }
+    .education-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .education-card { border-left:3px solid var(--blue); padding:4px 0 4px 20px; }
+    .education-card + .education-card { border-left-color:var(--cyan); }
+    .education-card h3 { margin:0 0 5px; font-size:1.08rem; }
+    .education-card .meta { color:var(--cyan); font-size:.85rem; font-weight:700; }
+    .education-card p { color:var(--muted); margin:8px 0 0; font-size:.92rem; }
+    .learning-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .learning-card h3 { margin:0 0 12px; }
+    .learning-card p { color:var(--muted); margin:0; }
+    .learning-card ul { color:var(--muted); margin:0; padding-left:19px; }
+    .learning-card li { margin:7px 0; }
+    .vision { margin-top:18px; padding:24px; border-radius:18px; border:1px solid rgba(91,214,232,.2); background:linear-gradient(100deg,rgba(78,161,255,.12),rgba(91,214,232,.06)); }
+    .vision strong { color:var(--cyan); }
+    .contact-panel { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:32px; background:linear-gradient(120deg,#132a48,#102039 65%,#142644); border:1px solid rgba(91,214,232,.22); border-radius:22px; }
+    .contact-panel h3 { margin:0 0 7px; font-size:1.45rem; }
+    .contact-panel p { color:var(--muted); margin:0; }
+    .contact-links { display:flex; flex-wrap:wrap; gap:12px; }
+    .contact-links a { text-decoration:none; }
+    .site-footer { border-top:1px solid var(--line); padding:25px 0 32px; color:var(--muted); font-size:.86rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; align-items:center; }
+    .footer-social { display:flex; gap:18px; }
+    .footer-social a { color:var(--muted); text-decoration:none; }
+    .footer-social a:hover { color:var(--cyan); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:850px) {
+      .hero { grid-template-columns:1fr .7fr; gap:28px; }
+      .skill-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:680px) {
+      .container { width:min(100% - 28px,var(--max)); }
+      .nav-inner { min-height:64px; }
+      .menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 22px 22px; background:#0b1526; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:15px; }
+      .nav-links.open { display:flex; }
+      .hero { grid-template-columns:1fr; padding:70px 0 58px; min-height:0; }
+      .hero-visual { grid-row:1; justify-content:flex-start; }
+      .portrait-frame { width:210px; border-radius:25px; }
+      .portrait-placeholder { border-radius:18px; }
+      .avatar-mark { width:70px; height:70px; font-size:1.7rem; }
+      h1 { font-size:clamp(2.65rem,13vw,4rem); }
+      section.content-section { padding:58px 0; }
+      .about-grid,.project-grid,.education-grid,.learning-grid { grid-template-columns:1fr; }
+      .skill-grid { grid-template-columns:1fr 1fr; }
+      .contact-panel { align-items:flex-start; flex-direction:column; padding:25px; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+    }
+    @media (max-width:420px) { .skill-grid { grid-template-columns:1fr; } .hero-actions .button { width:100%; } }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Andje Nyanke Lionel home">AN<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#journey">My Journey</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="container hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">Welcome to my portfolio</span>
+        <h1>Andje Nyanke <span class="highlight">Lionel</span></h1>
+        <p class="hero-subtitle">Software Engineering Student</p>
+        <p class="hero-copy">Aspiring Software Engineer | Networking &amp; Cybersecurity Enthusiast. I enjoy understanding how technology works, solving problems and building useful, secure solutions. I am currently developing my skills in networking, cybersecurity, programming and cloud technologies.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">View My Projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contact">Contact Me</a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/andje-nyanke-lionel-407953365" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+        <a class="button button-secondary" href="assets/Andje_Lionel_CV.pdf" download>Download My CV ↓</a></div>
+      </div>
+      <div class="hero-visual" aria-label="Portrait of Andje Nyanke Lionel">
+        <div class="portrait-frame">
+          <img class="profile-portrait" src="assets/profile-photo.jpeg" alt="Andje Nyanke Lionel wearing a dark suit and tie" fetchpriority="high">
+        </div>
+      </div>
+    </header>
+
+    <section class="content-section" id="about">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">A little about me</span><h2>Curious by nature. Driven to build.</h2><p>My background, interests and the mindset that guides my development as an engineer.</p></div>
+        <div class="about-grid">
+          <article class="panel">
+            <p>I am a Level 1 Software Engineering student at the Institut de l'Innovation et des Métiers (ISIM) in Yaoundé, Cameroon. My interest in technology comes from curiosity about computers, programming and the way digital systems work.</p>
+            <p>I am particularly interested in networking and cybersecurity, while also exploring Artificial Intelligence and Cloud Computing. I enjoy practical learning through personal projects, experimentation and continuous improvement.</p>
+            <p>My long-term ambition is to become a highly skilled engineer specializing in networking and cybersecurity, while remaining a versatile software engineer.</p>
+          </article>
+          <aside class="panel facts" aria-label="Profile details">
+            <div class="fact"><span class="fact-icon" aria-hidden="true">⌖</span><div><strong>Based in</strong><span>Yaoundé, Cameroon</span></div></div>
+            <div class="fact"><span class="fact-icon" aria-hidden="true">⌘</span><div><strong>Currently studying</strong><span>Software Engineering — ISIM</span></div></div>
+            <div class="fact"><span class="fact-icon" aria-hidden="true">◎</span><div><strong>Core interests</strong><span>Networking, Cybersecurity, AI &amp; Cloud</span></div></div>
+            <div class="fact"><span class="fact-icon" aria-hidden="true">✦</span><div><strong>Personal approach</strong><span>Curious, analytical and hands-on</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">What I work with</span><h2>Technical Skills</h2><p>A growing toolkit across programming, systems, networking and security. Skill levels are shown only where I have specified them.</p></div>
+        <div class="skill-grid">
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">⌨</div><h3>Programming &amp; Web</h3><div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">MySQL / SQL</span></div><p class="skill-level">C &amp; Python: Intermediate · HTML, CSS &amp; SQL: Beginner</p></article>
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">▣</div><h3>Systems &amp; Tools</h3><div class="tags"><span class="tag">Linux</span><span class="tag">VirtualBox</span><span class="tag">VS Code</span><span class="tag">Microsoft Excel</span><span class="tag">Excel VBA</span><span class="tag">Microsoft Access</span></div><p class="skill-level">Tools and environments I use in learning and practical work.</p></article>
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">⌁</div><h3>Networking</h3><div class="tags"><span class="tag">IP Addressing</span><span class="tag">TCP/IP</span><span class="tag">OSI Model</span><span class="tag">Subnetting</span><span class="tag">Network Fundamentals</span></div><p class="skill-level">Developing practical networking knowledge.</p></article>
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">⛨</div><h3>Cybersecurity</h3><div class="tags"><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Packet Analysis</span><span class="tag">Cybersecurity Fundamentals</span><span class="tag">Network Security</span></div><p class="skill-level">Learning through labs, packet analysis and experimentation.</p></article>
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">◈</div><h3>Emerging Interests</h3><div class="tags"><span class="tag">AI Automation</span><span class="tag">Cloud Computing</span><span class="tag">Cloud Security</span><span class="tag">GRC</span><span class="tag">IAM</span></div><p class="skill-level">Areas I am exploring and aim to develop further.</p></article>
+          <article class="skill-card"><div class="skill-icon" aria-hidden="true">✧</div><h3>Professional Strengths</h3><div class="tags"><span class="tag">Problem Solving</span><span class="tag">Analytical Thinking</span><span class="tag">Teamwork</span><span class="tag">Curiosity</span><span class="tag">Self-motivation</span></div><p class="skill-level">A practical, collaborative and continuous-learning mindset.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">Learning by building</span><h2>Projects</h2><p>Academic and personal projects that help me turn concepts into practical experience.</p></div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><span class="project-symbol" aria-hidden="true">?</span><span class="status">Prototype</span></div>
+            <h3>School Quiz Game</h3>
+            <p>A team-built quiz game in C designed for two players. Users enter their names, choose question categories and answer multiple-choice questions.</p>
+            <ul><li>Includes player input, scoring and multiple-choice questions.</li><li>A timer appears at a later level to add a time challenge.</li><li>The highest score determines the winner.</li></ul>
+            <div class="tags"><span class="tag">C</span><span class="tag">Team Project</span><span class="tag">Prototype</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-symbol" aria-hidden="true">⌁</span><span class="status">Ongoing lab</span></div>
+            <h3>Networking &amp; Cyber Defense Laboratory</h3>
+            <p>A self-created practice environment for learning network visibility, scanning and basic cyber defense across virtual and physical setups.</p>
+            <ul><li>Network scanning and port analysis using Nmap.</li><li>Packet capture and traffic analysis using Wireshark.</li><li>Linux-based experimentation; continuously expanding.</li></ul>
+            <div class="tags"><span class="tag">Linux</span><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Networking</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-symbol" aria-hidden="true">▤</span><span class="status">Personal project</span></div>
+            <h3>BMI Calculator</h3>
+            <p>An educational calculator that takes a user's height and mass, calculates their BMI and presents the result alongside a reference healthy-BMI range and an estimated weight difference.</p>
+            <ul><li>Accepts height and mass as user inputs.</li><li>Calculates and displays the BMI result.</li><li>Provides an educational estimate, not a medical diagnosis or substitute for professional advice.</li></ul>
+            <div class="tags"><span class="tag">Calculator</span><span class="tag">Personal Project</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="education">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">Academic background</span><h2>Education &amp; Training</h2><p>My formal studies and additional learning that support my technical development.</p></div>
+        <div class="panel">
+          <div class="education-grid">
+            <article class="education-card"><h3>Institut de l'Innovation et des Métiers (ISIM)</h3><div class="meta">2026 – 2031 · Expected</div><p>Software Engineering · Level 1<br>Yaoundé, Cameroon</p><p>Coursework includes Algorithms, Mathematics, Database Systems, Digital Literacy, Accounting, Enterprise Creation and Software Engineering Fundamentals.</p></article>
+            <article class="education-card"><h3>GBHS EMANA</h3><div class="meta">GCE Advanced Level · 2025–2026</div><p>Mathematics, Physics, Further Mathematics, Chemistry and Computer Science.</p></article>
+          </div>
+          <div style="height:1px;background:var(--line);margin:25px 0"></div>
+          <h3 style="margin:0 0 12px">Additional Learning</h3>
+          <div class="tags"><span class="tag">Udemy — Excel Basics</span><span class="tag">Udemy — Advanced Excel</span><span class="tag">Udemy — Excel VBA</span><span class="tag">freeCodeCamp — Python</span><span class="tag">CS50 — Python</span></div>
+          <p style="color:var(--muted);margin:13px 0 0;font-size:.9rem">These are courses and learning programmes, not claimed professional certifications.</p>
+          <p style="color:var(--muted);margin:12px 0 0;font-size:.9rem"><strong style="color:var(--text)">Languages:</strong> English (Fluent) · French (Fluent)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="journey">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">Always learning</span><h2>Interests &amp; Learning Journey</h2><p>The areas I am exploring today and the direction I want to grow in.</p></div>
+        <div class="learning-grid">
+          <article class="panel learning-card"><h3>Areas of Interest</h3><div class="tags"><span class="tag">Networking</span><span class="tag">Cybersecurity</span><span class="tag">Artificial Intelligence</span><span class="tag">Cloud Computing</span><span class="tag">Network Security</span><span class="tag">Ethical Hacking</span><span class="tag">Network Administration</span><span class="tag">AI Automation</span><span class="tag">Cloud Security</span><span class="tag">GRC</span><span class="tag">IAM</span></div></article>
+          <article class="panel learning-card"><h3>What I am learning</h3><ul><li>Networking and cybersecurity fundamentals.</li><li>Python programming and Linux.</li><li>Building practical knowledge through hands-on experimentation.</li></ul></article>
+          <article class="panel learning-card"><h3>How I learn</h3><ul><li>Building personal projects.</li><li>Hands-on experimentation and lab work.</li><li>Online courses, tutorials and independent study alongside university.</li></ul></article>
+          <article class="panel learning-card"><h3>What motivates me</h3><p>Understanding how systems work, discovering vulnerabilities and building secure technological solutions. I am also interested in joining technical communities and collaborating with other developers.</p></article>
+        </div>
+        <div class="vision"><strong>My 3–5 year vision</strong><p style="margin:7px 0 0;color:var(--muted)">Develop strong practical expertise in networking and cybersecurity while becoming a versatile software engineer. I want to build useful, secure and innovative technological solutions and help companies stay secure in the digital world.</p></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="container reveal">
+        <div class="section-heading"><span class="eyebrow">Let's connect</span><h2>Contact Me</h2><p>For professional opportunities, technical collaboration or a conversation about technology, feel free to reach out by email.</p></div>
+        <div class="contact-panel">
+          <div><h3>Have a project or opportunity in mind?</h3><p>I'd be happy to hear from you.</p></div>
+          <div class="contact-links"><a class="button button-primary" href="mailto:lionelandje@gmail.com">✉ Email Me</a><a class="button button-secondary" href="https://www.linkedin.com/in/andje-nyanke-lionel-407953365" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button button-secondary" href="assets/Andje_Lionel_CV.pdf" download>Download My CV ↓</a></div>
+        </div>
+        <p style="color:var(--muted);margin:18px 2px 0;font-size:.9rem">Email: <a href="mailto:lionelandje@gmail.com" style="color:var(--cyan);text-decoration:none">lionelandje@gmail.com</a> · Based in Yaoundé, Cameroon</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Andje Nyanke Lionel. All rights reserved.</span><div class="footer-social"><a href="https://www.linkedin.com/in/andje-nyanke-lionel-407953365" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:lionelandje@gmail.com">Email</a></div></div></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+    } else {
+      document.querySelectorAll('.reveal').forEach(section => section.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
